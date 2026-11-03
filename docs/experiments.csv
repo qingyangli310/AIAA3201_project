@@ -1,0 +1,2 @@
+date,owner,experiment,git_commit,config,model,checkpoint,input_size,precision,device,frames,runtime_ms_per_frame,peak_gpu_memory_mb,output_dir,status,notes
+

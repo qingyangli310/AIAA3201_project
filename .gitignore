@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data, models, upstream repositories, and generated results
+data/*
+!data/README.md
+checkpoints/*
+!checkpoints/README.md
+external/
+outputs/*
+!outputs/README.md
+
+# Large artifacts
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.mat
+*.npz
+*.npy
+*.exr
+*.mp4
+*.mov
+*.zip
+
