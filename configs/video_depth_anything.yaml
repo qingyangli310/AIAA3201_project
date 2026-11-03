@@ -1,0 +1,22 @@
+experiment:
+  name: video_depth_anything_small_davis_100
+  depth_type: relative
+  unit: none
+model:
+  encoder: vits
+  precision: fp16
+  input_size: 518
+  max_res: 640
+data:
+  video: external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4
+  max_frames: 100
+  target_fps: original
+output:
+  directory: outputs/video_depth_anything
+  save_npz: true
+visualization:
+  normalization: clip_percentile
+  low_percentile: 1.0
+  high_percentile: 99.0
+  color_map: inferno
+
