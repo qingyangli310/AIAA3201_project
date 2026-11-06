@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Iterable, Sequence
@@ -26,6 +27,7 @@ def extract_frames(
     output_dir: Path,
     max_frames: int = 100,
     require_exact: bool = True,
+    overwrite: bool = False,
 ) -> VideoMetadata:
     """Extract the first ``max_frames`` frames without resampling the frame rate."""
     if max_frames <= 0:
@@ -41,6 +43,19 @@ def extract_frames(
         raise FileNotFoundError(video_path)
 
     output_dir.mkdir(parents=True, exist_ok=True)
+    generated_pattern = re.compile(r"^\d{6}\.png$")
+    existing = [
+        path for path in output_dir.iterdir() if generated_pattern.match(path.name)
+    ]
+    if existing and not overwrite:
+        raise FileExistsError(
+            f"Frame directory already contains {len(existing)} generated frames: "
+            f"{output_dir}. Pass --overwrite to replace only six-digit PNG frames."
+        )
+    if overwrite:
+        for path in existing:
+            path.unlink()
+
     capture = cv2.VideoCapture(str(video_path))
     if not capture.isOpened():
         raise RuntimeError(f"Could not open video: {video_path}")

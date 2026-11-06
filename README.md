@@ -99,6 +99,25 @@ not use that visualization for the report. Generate report videos with
 `scripts/make_video_comparison.py`, which freezes one normalization range over
 the full clip.
 
+### CUDA one-command run
+
+Inside the CUDA-enabled `aiaa3201` environment, install the dependencies from
+`environments/cuda.txt`, place both Small checkpoints in their official
+repositories, then run:
+
+```bash
+bash scripts/run_member_b_cuda.sh
+```
+
+This command verifies CUDA, extracts the common frames, profiles both models,
+saves raw floating-point predictions, and creates the final three-panel video.
+It is strict about 100 frames by default. Until the instructor resolves the
+70-frame upstream clip discrepancy, a development-only run can be made with:
+
+```bash
+ALLOW_SHORT_CLIP=1 bash scripts/run_member_b_cuda.sh
+```
+
 ## Current milestone
 
 Before the November 18 presentation:

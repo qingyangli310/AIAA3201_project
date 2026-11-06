@@ -35,6 +35,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--encoder", choices=["vits"], default="vits")
     parser.add_argument("--input-size", type=int, default=518)
     parser.add_argument("--max-frames", type=int, default=100)
+    parser.add_argument("--warmup-frames", type=int, default=3)
+    parser.add_argument(
+        "--require-cuda",
+        action="store_true",
+        help="Fail rather than silently benchmarking on CPU or MPS",
+    )
     return parser.parse_args()
 
 
@@ -71,6 +77,8 @@ def main() -> None:
         if torch.backends.mps.is_available()
         else "cpu"
     )
+    if args.require_cuda and device != "cuda":
+        raise RuntimeError("CUDA was required but torch.cuda.is_available() is false")
     model = DepthAnythingV2(**MODEL_CONFIGS[args.encoder])
     model.load_state_dict(torch.load(checkpoint, map_location="cpu"))
     model = model.to(device).eval()
@@ -80,8 +88,16 @@ def main() -> None:
     predictions: list[np.ndarray] = []
     runtimes_ms: list[float] = []
 
+    if args.warmup_frames > 0:
+        for path in paths[: min(args.warmup_frames, len(paths))]:
+            frame = cv2.imread(str(path), cv2.IMREAD_COLOR)
+            if frame is None:
+                raise RuntimeError(f"Could not read warm-up frame: {path}")
+            _ = model.infer_image(frame, args.input_size)
+        synchronize(torch, device)
+
     if device == "cuda":
-        torch.cuda.reset_peak_memory_stats()
+        torch.cuda.reset_peak_memory_stats(device)
 
     for index, path in enumerate(paths):
         frame = cv2.imread(str(path), cv2.IMREAD_COLOR)
@@ -107,9 +123,11 @@ def main() -> None:
         "depth_type": "relative",
         "unit": "none",
         "device": device,
-        "precision": "official default",
+        "gpu_name": torch.cuda.get_device_name(device) if device == "cuda" else None,
+        "precision": "fp32",
         "input_size": args.input_size,
         "frames": len(paths),
+        "warmup_frames": min(args.warmup_frames, len(paths)),
         "mean_ms_per_frame": float(np.mean(runtimes_ms)),
         "median_ms_per_frame": float(np.median(runtimes_ms)),
         "peak_gpu_memory_mb": (

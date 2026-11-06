@@ -15,6 +15,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--max-frames", type=int, default=100)
     parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="Replace only previously generated six-digit PNG frames",
+    )
+    parser.add_argument(
         "--allow-short-clip",
         action="store_true",
         help="Development only: save all available frames instead of failing",
@@ -29,6 +34,7 @@ def main() -> None:
         args.output_dir,
         args.max_frames,
         require_exact=not args.allow_short_clip,
+        overwrite=args.overwrite,
     )
     print(
         f"Extracted {metadata.extracted_frame_count} frames at "
