@@ -33,15 +33,18 @@ changes this repository.
 
 ## Video protocol
 
-- Input is the first 100 decoded frames of `davis_rollercoaster.mp4` at the
-  original frame rate, indexed `000000` through `000099`.
+- The course target is the first 100 decoded frames of
+  `davis_rollercoaster.mp4` at the original frame rate. The linked upstream
+  file currently contains only 70 frames; until a replacement is provided,
+  use all available frames `000000` through `000069`, record the discrepancy,
+  and never duplicate or interpolate frames to reach 100.
 - Both methods use the same decoded frames.
 - Use the relative-depth Small checkpoints and offline Video Depth Anything.
 - Video Depth Anything defaults to FP16; record any change to precision,
   input size, or maximum resolution.
 - Save raw floating-point predictions before making color images.
 - Never normalize frames independently. Compute one range per method over the
-  entire 100-frame clip, then keep it fixed for all frames.
+  entire available clip, then keep it fixed for all frames.
 - Use the same color map for both methods. Colors do not imply a shared metric
   scale because each method has its own fixed clip-level range.
 

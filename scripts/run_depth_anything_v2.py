@@ -8,9 +8,14 @@ and does not normalize each frame independently.
 from __future__ import annotations
 
 import argparse
+import csv
+import hashlib
 import json
+import platform
+import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -49,6 +54,28 @@ def synchronize(torch_module: object, device: str) -> None:
         torch_module.cuda.synchronize()
     elif device == "mps":
         torch_module.mps.synchronize()
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def repository_commit(repo: Path) -> str | None:
+    if (repo / ".git").exists():
+        try:
+            return subprocess.check_output(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"],
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    marker = repo / ".upstream_commit"
+    return marker.read_text(encoding="utf-8").strip() if marker.is_file() else None
 
 
 def main() -> None:
@@ -117,11 +144,27 @@ def main() -> None:
     prediction_path = args.output_dir / "depths.npy"
     np.save(prediction_path, clip)
 
+    timings_path = args.output_dir / "per_frame_runtime.csv"
+    with timings_path.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["frame_index", "frame_file", "inference_ms"])
+        for index, (path, elapsed_ms) in enumerate(zip(paths, runtimes_ms)):
+            writer.writerow([index, path.name, f"{elapsed_ms:.6f}"])
+
     runtime = {
+        "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "model": "Depth Anything V2-Small",
         "encoder": args.encoder,
         "depth_type": "relative",
         "unit": "none",
+        "official_repository": "https://github.com/DepthAnything/Depth-Anything-V2",
+        "official_repository_commit": repository_commit(repo),
+        "checkpoint_file": checkpoint.name,
+        "checkpoint_sha256": sha256_file(checkpoint),
+        "python": sys.version,
+        "platform": platform.platform(),
+        "torch": torch.__version__,
+        "opencv": cv2.__version__,
         "device": device,
         "gpu_name": torch.cuda.get_device_name(device) if device == "cuda" else None,
         "precision": "fp32",
@@ -137,10 +180,33 @@ def main() -> None:
         ),
         "prediction_shape": list(clip.shape),
         "prediction_dtype": str(clip.dtype),
+        "prediction_min": float(clip.min()),
+        "prediction_max": float(clip.max()),
+        "prediction_all_finite": bool(np.isfinite(clip).all()),
         "prediction_file": str(prediction_path),
+        "per_frame_runtime_file": str(timings_path),
+        "command": sys.argv,
     }
     (args.output_dir / "runtime.json").write_text(
         json.dumps(runtime, indent=2), encoding="utf-8"
+    )
+    (args.output_dir / "run.log").write_text(
+        "\n".join(
+            [
+                "Depth Anything V2-Small frame-wise inference completed",
+                f"frames={len(paths)}",
+                f"device={device}",
+                f"input_size={args.input_size}",
+                f"mean_ms_per_frame={runtime['mean_ms_per_frame']:.6f}",
+                f"median_ms_per_frame={runtime['median_ms_per_frame']:.6f}",
+                f"prediction_shape={clip.shape}",
+                f"checkpoint_sha256={runtime['checkpoint_sha256']}",
+                "depth_type=relative",
+                "unit=none",
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
     )
     print(f"Saved raw relative depth to {prediction_path}")
 

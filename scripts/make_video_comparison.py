@@ -23,6 +23,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--frames", required=True, type=Path)
     parser.add_argument("--depths", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument(
+        "--visualization-dir",
+        type=Path,
+        help="Optional directory for fixed-range per-frame color PNGs",
+    )
     parser.add_argument("--label", required=True)
     parser.add_argument("--fps", required=True, type=float)
     parser.add_argument("--low-percentile", type=float, default=1.0)
@@ -50,6 +55,8 @@ def main() -> None:
     height, width = first.shape[:2]
     margin = 24
     args.output.parent.mkdir(parents=True, exist_ok=True)
+    if args.visualization_dir is not None:
+        args.visualization_dir.mkdir(parents=True, exist_ok=True)
     writer = cv2.VideoWriter(
         str(args.output),
         cv2.VideoWriter_fourcc(*"mp4v"),
@@ -68,6 +75,10 @@ def main() -> None:
                 depth = cv2.resize(depth, (width, height), interpolation=cv2.INTER_LINEAR)
             normalized = normalize_depth(depth, low, high)
             colored = cv2.applyColorMap(normalized, cv2.COLORMAP_INFERNO)
+            if args.visualization_dir is not None:
+                destination = args.visualization_dir / f"{index:06d}_color.png"
+                if not cv2.imwrite(str(destination), colored):
+                    raise RuntimeError(f"Could not write visualization: {destination}")
             cv2.putText(
                 frame,
                 f"RGB frame {index:03d}",
@@ -105,6 +116,11 @@ def main() -> None:
         "low_value": low,
         "high_value": high,
         "color_map": "OpenCV COLORMAP_INFERNO",
+        "visualization_directory": (
+            str(args.visualization_dir) if args.visualization_dir is not None else None
+        ),
+        "depth_source": str(args.depths),
+        "frame_source": str(args.frames),
     }
     args.output.with_suffix(".json").write_text(
         json.dumps(metadata, indent=2), encoding="utf-8"

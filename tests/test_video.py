@@ -33,6 +33,13 @@ class VideoProtocolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_depth_clip(np.zeros((99, 4, 5), dtype=np.float32))
 
+    def test_normalization_clips_to_fixed_range(self) -> None:
+        depth = np.array([[-1.0, 0.0, 5.0, 10.0, 11.0]], dtype=np.float32)
+        normalized = normalize_depth(depth, 0.0, 10.0)
+        np.testing.assert_array_equal(
+            normalized, np.array([[0, 0, 128, 255, 255]], dtype=np.uint8)
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
