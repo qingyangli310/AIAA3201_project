@@ -21,10 +21,17 @@ Do not duplicate, interpolate, or loop 30 frames without explicit approval.
 
 ## Checkpoint download
 
-The official Small checkpoint URLs are hosted on Hugging Face. If the local
-network resets these downloads, obtain them on the TA compute environment and
-verify the filenames:
+The official Small checkpoint URLs are hosted on Hugging Face. The frame-wise
+Small checkpoint was successfully downloaded and verified on November 8,
+2026. If another machine cannot access Hugging Face, obtain the weights on the
+TA compute environment and verify the filenames:
 
 - `depth_anything_v2_vits.pth`;
 - `video_depth_anything_vits.pth`.
+
+Verified frame-wise checkpoint SHA-256:
+
+```text
+715fade13be8f229f8a70cc02066f656f2423a59effd0579197bbf57860e1378
+```
 

@@ -58,20 +58,19 @@ Small checkpoints in its `checkpoints/` directory. The project uses official
 preprocessing; the local scripts only standardize frames, raw outputs, timing,
 and visualization.
 
-Extract exactly the first 100 frames at the original frame rate:
+The course target is 100 frames. The linked upstream clip currently contains
+only 70, so the current reproducible run extracts every available frame at the
+original frame rate and records the short source without duplicating frames:
 
 ```bash
 python scripts/extract_video_frames.py \
   --video external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
   --output-dir data/davis_rollercoaster/frames \
-  --max-frames 100
+  --max-frames 100 --allow-short-clip --overwrite
 ```
 
-The upstream clip currently contains only 70 frames. The strict command above
-therefore fails deliberately and records metadata rather than fabricating 30
-frames. For pipeline smoke tests only, append `--allow-short-clip`. Resolve the
-course-data discrepancy before producing report results; see
-[`docs/open_questions.md`](docs/open_questions.md).
+The extracted metadata reports 70 frames, 960 x 540, 24 fps, and 2.916667
+seconds. See [`docs/open_questions.md`](docs/open_questions.md).
 
 Run frame-wise Depth Anything V2-Small while preserving raw floating-point
 predictions:
@@ -81,8 +80,40 @@ python scripts/run_depth_anything_v2.py \
   --repo external/Depth-Anything-V2 \
   --frames data/davis_rollercoaster/frames \
   --output-dir outputs/depth_anything_v2 \
-  --encoder vits --input-size 518
+  --encoder vits --input-size 518 --max-frames 70 --warmup-frames 3
 ```
+
+Create fixed-range color frames and the RGB/depth comparison video. The 1st
+and 99th percentiles are computed once over the complete 70-frame prediction,
+then frozen for every frame:
+
+```bash
+python scripts/make_video_comparison.py \
+  --frames data/davis_rollercoaster/frames \
+  --depths outputs/depth_anything_v2/depths.npy \
+  --output outputs/depth_anything_v2/rgb_depth_comparison.mp4 \
+  --visualization-dir outputs/depth_anything_v2/visualizations \
+  --label "Depth Anything V2-Small" --fps 24 --max-frames 70
+```
+
+Generate a diagnostic shortlist for visual flicker inspection. This is not a
+temporal-accuracy metric because it does not separate camera/object motion:
+
+```bash
+python scripts/analyze_framewise_temporal.py \
+  --depths outputs/depth_anything_v2/depths.npy \
+  --output-dir outputs/depth_anything_v2 \
+  --max-frames 70 --top-k 5
+```
+
+### Part 1 frame-wise baseline status
+
+The 70 available frames have been processed with the official
+Depth Anything V2-Small checkpoint. The output is relative depth, not meters.
+The reproducibility record and measured CPU results are in
+[`docs/member_b_part1_results.md`](docs/member_b_part1_results.md).
+
+![Depth Anything V2-Small representative result](assets/results/depth_anything_v2_frame030.jpg)
 
 Run offline Video Depth Anything-Small with the course-required settings:
 
@@ -122,7 +153,7 @@ ALLOW_SHORT_CLIP=1 bash scripts/run_member_b_cuda.sh
 
 Before the November 18 presentation:
 
-1. process the same 100 frames with both Small models;
+1. process all available linked frames with both Small models;
 2. save raw relative-depth arrays;
 3. use fixed clip-level normalization and the same color map;
 4. report hardware, precision, input size, runtime, and peak GPU memory;
