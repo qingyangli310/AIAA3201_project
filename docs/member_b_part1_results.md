@@ -44,6 +44,27 @@ This CPU timing is a reproducibility check, not the final course efficiency
 number. The final report should add a CUDA run with GPU model, precision, mean
 time per frame, and peak allocated memory.
 
+## CUDA runtime measurement
+
+The complete 70-frame baseline was also reproduced on the team's CUDA host on
+2026-11-10. The run used Python 3.10.12, PyTorch 2.1.2+cu118, OpenCV 4.11.0,
+an NVIDIA RTX A6000, and FP32. Three warm-up frames were excluded from the
+timed run.
+
+| Metric | Result |
+|---|---:|
+| Mean inference time per frame | 92.650 ms |
+| Median inference time per frame | 92.962 ms |
+| Peak allocated GPU memory | 446.260 MB |
+| Saved prediction | `70 x 540 x 960`, `float32`, all finite |
+| Output video | 70 frames, 24 fps |
+
+The CUDA run used GPU 0 on a shared eight-A6000 host. Other users' workloads
+were active during measurement, so this timing is a valid reproducibility
+record but may be slower than an isolated benchmark. Use the same host and
+comparable load when timing Video Depth Anything for the Part 2 efficiency
+comparison.
+
 ## Visualization protocol
 
 - One normalization range was computed over all 70 raw predictions.
@@ -70,6 +91,11 @@ outputs/depth_anything_v2/
 
 Large predictions and videos remain ignored by Git. A compressed
 representative result is committed under `assets/results/` for README review.
+
+The CUDA outputs are stored separately under
+`outputs/depth_anything_v2_gpu/` on the team's CUDA host. This directory
+contains the same artifact types as the local inventory above, plus the A6000
+runtime and peak-memory record.
 
 ## Qualitative observations
 

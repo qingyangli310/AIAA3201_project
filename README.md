@@ -110,7 +110,7 @@ python scripts/analyze_framewise_temporal.py \
 
 The 70 available frames have been processed with the official
 Depth Anything V2-Small checkpoint. The output is relative depth, not meters.
-The reproducibility record and measured CPU results are in
+The reproducibility record and measured CPU/A6000 CUDA results are in
 [`docs/member_b_part1_results.md`](docs/member_b_part1_results.md).
 
 ![Depth Anything V2-Small representative result](assets/results/depth_anything_v2_frame030.jpg)
