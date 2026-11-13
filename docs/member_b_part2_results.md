@@ -15,6 +15,7 @@ two color ranges must not be interpreted as a shared distance scale.
 
 | Item | Value |
 |---|---|
+| Project implementation commit | `1cf04138c4cc16d56abb813b26a08c05eb8ab5a6` |
 | Official model repository | `DepthAnything/Video-Depth-Anything` |
 | Official repository commit | `4f5ae23172ba60fd7bc11ef671cca678842c7072` |
 | Model | Video Depth Anything-Small (`vits`) |
