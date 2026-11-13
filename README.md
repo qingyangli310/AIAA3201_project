@@ -148,6 +148,24 @@ python scripts/compare_temporal_diagnostics.py \
   --output-dir outputs/comparison_gpu --max-frames 70
 ```
 
+Export three report-ready case studies using the same frozen clip-level
+normalization as the comparison video:
+
+```bash
+python scripts/export_video_case_studies.py \
+  --frames data/davis_rollercoaster/frames \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output-dir outputs/comparison_gpu/case_studies \
+  --max-frames 70
+```
+
+The default cases inspect frame 30 for thin structures, frames 55--56 for
+fast train motion, and frames 65--66 for large camera motion and occlusion.
+The script also writes `case_studies.json` with the exact frames, frozen
+normalization ranges, and interpretation prompts. These are qualitative
+examples, not metric-depth or motion-compensated temporal accuracy results.
+
 ### Part 2 video-model status
 
 Video Depth Anything-Small has processed the same 70 available frames on an

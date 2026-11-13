@@ -92,6 +92,21 @@ for a stronger numerical claim.
 4. The supplied clip has no depth ground truth, so these observations concern
    temporal appearance only and do not establish metric accuracy.
 
+## Three report case studies
+
+Run `scripts/export_video_case_studies.py` on the saved CUDA predictions to
+export three figures with the experiment's frozen clip-level normalization:
+
+1. frame 30: thin rails and support edges;
+2. frames 55--56: fast motion around the roller-coaster train;
+3. frames 65--66: large camera motion and occlusion.
+
+Each figure shows synchronized RGB, Depth Anything V2-Small, and Video Depth
+Anything-Small panels. The two transition cases stack consecutive frames so
+that flicker, edge movement, temporal smoothing, and remaining artifacts can
+be inspected without interpreting the diagnostic adjacent-change value as an
+accuracy metric.
+
 ## Output inventory
 
 ```text
