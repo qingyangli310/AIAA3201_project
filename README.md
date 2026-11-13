@@ -121,14 +121,42 @@ Run offline Video Depth Anything-Small with the course-required settings:
 python scripts/run_video_depth_anything.py \
   --repo external/Video-Depth-Anything \
   --video external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
-  --output-dir outputs/video_depth_anything \
-  --encoder vits --max-len 100 --max-res 640 --save-npz
+  --output-dir outputs/video_depth_anything_gpu \
+  --encoder vits --input-size 518 --max-len 100 --max-res 640 \
+  --require-cuda --allow-short-clip
 ```
 
 The official frame-wise video demo normalizes every frame independently. Do
 not use that visualization for the report. Generate report videos with
 `scripts/make_video_comparison.py`, which freezes one normalization range over
 the full clip.
+
+Create the synchronized three-panel comparison and the adjacent-change
+diagnostic:
+
+```bash
+python scripts/make_three_panel_comparison.py \
+  --frames data/davis_rollercoaster/frames \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output outputs/comparison_gpu/da_v2_vs_vda.mp4 \
+  --fps 24 --max-frames 70
+
+python scripts/compare_temporal_diagnostics.py \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output-dir outputs/comparison_gpu --max-frames 70
+```
+
+### Part 2 video-model status
+
+Video Depth Anything-Small has processed the same 70 available frames on an
+NVIDIA RTX A6000 using FP16, input size 518, and `max_res=640`. Raw `float32`
+relative-depth predictions, a 70-frame three-panel video, validation metadata,
+and a diagnostic transition table were generated. See
+[`docs/member_b_part2_results.md`](docs/member_b_part2_results.md).
+
+![Frame-wise and video-depth comparison](assets/results/video_depth_comparison_frame030.jpg)
 
 ### CUDA one-command run
 
@@ -149,12 +177,16 @@ It is strict about 100 frames by default. Until the instructor resolves the
 ALLOW_SHORT_CLIP=1 bash scripts/run_member_b_cuda.sh
 ```
 
-## Current milestone
+## Completed video milestone
 
-Before the November 18 presentation:
+The Member B Part 1 and Part 2 pipeline now:
 
-1. process all available linked frames with both Small models;
-2. save raw relative-depth arrays;
-3. use fixed clip-level normalization and the same color map;
-4. report hardware, precision, input size, runtime, and peak GPU memory;
-5. show representative flicker, edge-instability, and motion-artifact cases.
+1. processes all available linked frames with both Small models;
+2. saves raw relative-depth arrays;
+3. uses fixed clip-level normalization and the same color map;
+4. reports hardware, precision, input size, runtime, and peak GPU memory;
+5. provides synchronized visual comparisons and diagnostic transitions.
+
+The adjacent-change values are not accuracy scores and do not compensate for
+camera motion, object motion, or occlusion. Conclusions about flicker and
+remaining artifacts must combine the synchronized video with those warnings.

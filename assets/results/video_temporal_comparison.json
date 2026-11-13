@@ -1,0 +1,79 @@
+{
+  "warning": "Diagnostic only; camera motion, object motion, and occlusion are not separated from model instability. A lower value is not accuracy.",
+  "frames": 70,
+  "normalization": "fixed_clip_percentile_per_method",
+  "low_percentile": 1.0,
+  "high_percentile": 99.0,
+  "framewise": {
+    "fixed_raw_range": [
+      0.0,
+      2.6952295351028432
+    ],
+    "mean_adjacent_normalized_abs_change": 0.09585666084203168,
+    "median_adjacent_normalized_abs_change": 0.09695146977901459,
+    "largest_transitions": [
+      {
+        "from_frame": 65,
+        "to_frame": 66,
+        "mean_normalized_abs_change": 0.13332097232341766
+      },
+      {
+        "from_frame": 55,
+        "to_frame": 56,
+        "mean_normalized_abs_change": 0.13036717474460602
+      },
+      {
+        "from_frame": 64,
+        "to_frame": 65,
+        "mean_normalized_abs_change": 0.12902085483074188
+      },
+      {
+        "from_frame": 58,
+        "to_frame": 59,
+        "mean_normalized_abs_change": 0.12484624236822128
+      },
+      {
+        "from_frame": 54,
+        "to_frame": 55,
+        "mean_normalized_abs_change": 0.1246594488620758
+      }
+    ]
+  },
+  "video": {
+    "fixed_raw_range": [
+      0.0,
+      5.2892985534667964
+    ],
+    "mean_adjacent_normalized_abs_change": 0.09655363836150238,
+    "median_adjacent_normalized_abs_change": 0.10058785229921341,
+    "largest_transitions": [
+      {
+        "from_frame": 65,
+        "to_frame": 66,
+        "mean_normalized_abs_change": 0.1340790092945099
+      },
+      {
+        "from_frame": 64,
+        "to_frame": 65,
+        "mean_normalized_abs_change": 0.13124538958072662
+      },
+      {
+        "from_frame": 67,
+        "to_frame": 68,
+        "mean_normalized_abs_change": 0.12605217099189758
+      },
+      {
+        "from_frame": 55,
+        "to_frame": 56,
+        "mean_normalized_abs_change": 0.1249895989894867
+      },
+      {
+        "from_frame": 59,
+        "to_frame": 60,
+        "mean_normalized_abs_change": 0.12382697314023972
+      }
+    ]
+  },
+  "video_to_framewise_mean_change_ratio": 1.007271039000819,
+  "per_transition_file": "outputs/comparison_gpu/temporal_comparison.csv"
+}

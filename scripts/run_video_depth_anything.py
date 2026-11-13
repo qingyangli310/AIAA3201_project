@@ -4,7 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import platform
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -19,6 +22,25 @@ MODEL_CONFIGS = {
         "out_channels": [48, 96, 192, 384],
     }
 }
+
+
+def file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def git_commit(repo: Path) -> str | None:
+    try:
+        return subprocess.check_output(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def parse_args() -> argparse.Namespace:
@@ -62,6 +84,7 @@ def main() -> None:
 
     sys.path.insert(0, str(repo))
     try:
+        import cv2
         import torch
         from utils.dc_utils import read_video_frames
         from video_depth_anything.video_depth import VideoDepthAnything
@@ -111,15 +134,29 @@ def main() -> None:
     prediction_path = output_dir / "depths.npz"
     np.savez_compressed(prediction_path, depths=depths)
 
+    try:
+        import xformers  # type: ignore
+
+        xformers_version = xformers.__version__
+    except ImportError:
+        xformers_version = None
+
     record = {
         "model": "Video Depth Anything-Small",
         "encoder": args.encoder,
         "checkpoint": checkpoint.name,
+        "checkpoint_sha256": file_sha256(checkpoint),
+        "source_video_sha256": file_sha256(video),
+        "upstream_repository_commit": git_commit(repo),
         "depth_type": "relative",
         "unit": "none",
         "device": device,
         "gpu_name": torch.cuda.get_device_name(device) if device == "cuda" else None,
         "precision": "fp32" if args.fp32 else "fp16",
+        "python_version": platform.python_version(),
+        "pytorch_version": torch.__version__,
+        "opencv_version": cv2.__version__,
+        "xformers_version": xformers_version,
         "input_size": args.input_size,
         "max_res": args.max_res,
         "requested_frames": args.max_len,
