@@ -1,0 +1,4 @@
+*.json -text -diff
+*.jsonl -text -diff
+*.py text eol=lf
+*.md text eol=lf

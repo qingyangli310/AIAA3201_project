@@ -1,0 +1,49 @@
+{
+  "task": "verification",
+  "seed": 42,
+  "freeze_id": "project6-6x6-seed42-20261116",
+  "count": 50,
+  "original_count": 10,
+  "added_count": 40,
+  "environment_count": 50,
+  "construction": "Preserve original Dev10 in order; select 40 unused base IDs, one per previously unused frozen Dev environment; fixed seed42; controlled candidates; executor relabel; no model predictions used.",
+  "added_category_quotas": {
+    "invalid_action_token": 6,
+    "out_of_bounds": 5,
+    "obstacle_collision": 5,
+    "goal_not_reached": 4,
+    "nonoptimal": 11,
+    "shortest": 9
+  },
+  "categories": {
+    "nonoptimal": 13,
+    "premature_stopping": 1,
+    "shortest": 12,
+    "action_substitution": 2,
+    "action_deletion": 1,
+    "action_insertion": 1,
+    "invalid_action_token": 6,
+    "out_of_bounds": 5,
+    "obstacle_collision": 5,
+    "goal_not_reached": 4
+  },
+  "reasons": {
+    "valid": 25,
+    "goal_not_reached": 7,
+    "out_of_bounds": 6,
+    "obstacle_collision": 6,
+    "invalid_action_token": 6
+  },
+  "source_sha256": {
+    "frozen_dev_pool_normalized": "7c3f490b65e21b005fdde4b2d70c1d74dd1db655b065d505c5ce1be28db2f20f",
+    "original_dev10": "f205b0faca00db3786b5a2074db9b0e9656d907ceb574eefd718d8b106216377",
+    "frozen_metadata": "e568269a28bf2809558f5d1cc7897a98b932d62bd656e67185243c32e0a416c9"
+  },
+  "file_sha256": {
+    "verification_dev.jsonl": "db9151129d1830e5e259cf12d38011610d0c5bf44575e2631c509d711aec087d",
+    "dev_environment_ids.json": "dacd8f4fce989106eb9badd85de083146759473776db4cb4e2ab20b2cc38efa5",
+    "selected_ids.json": "b62d38add4bd97cf8995dc376628c9ad4878dcdb71268d9720957ca6cf368387"
+  },
+  "cpu_preparation_seconds": 0.10899350000545382,
+  "budget_note": "Formal use as Verification Dev50 requires Generation Dev100 and Repair Dev50, total 200; Repair reduction must be frozen separately."
+}

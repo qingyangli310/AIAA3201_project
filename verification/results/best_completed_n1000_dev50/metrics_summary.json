@@ -1,0 +1,135 @@
+{
+  "status": "complete",
+  "training_examples": 1000,
+  "checkpoint_kind": "checkpoint-final",
+  "dev_examples": 50,
+  "original_dev_replay": 10,
+  "metrics": {
+    "all50": {
+      "count": 50,
+      "parse_rate": 1.0,
+      "validity_accuracy": 0.68,
+      "validity_macro_f1": 0.6527777777777778,
+      "class_f1": {
+        "valid": 0.5555555555555556,
+        "invalid": 0.75
+      },
+      "structured_exact_accuracy": 0.36,
+      "invalid_count": 25,
+      "first_error_accuracy_on_invalid": 0.36,
+      "reason_accuracy_on_invalid": 0.48,
+      "joint_error_accuracy_on_invalid": 0.32,
+      "unique_predictions": 12,
+      "by_reason": {
+        "goal_not_reached": {
+          "count": 7,
+          "joint_accuracy": 0.5714285714285714
+        },
+        "invalid_action_token": {
+          "count": 6,
+          "joint_accuracy": 0.3333333333333333
+        },
+        "obstacle_collision": {
+          "count": 6,
+          "joint_accuracy": 0.3333333333333333
+        },
+        "out_of_bounds": {
+          "count": 6,
+          "joint_accuracy": 0.0
+        }
+      },
+      "metric_note": "Parse failures count as wrong; invalid metrics divide by ALL ground-truth invalid rows.",
+      "most_common_predictions": [
+        [
+          "valid",
+          11
+        ],
+        [
+          "invalid | step=0 | reason=obstacle_collision",
+          6
+        ],
+        [
+          "invalid | step=6 | reason=goal_not_reached",
+          6
+        ],
+        [
+          "invalid | step=3 | reason=goal_not_reached",
+          5
+        ],
+        [
+          "invalid | step=1 | reason=obstacle_collision",
+          4
+        ]
+      ],
+      "inference_seconds": 8.52905519027263
+    },
+    "original10": {
+      "count": 10,
+      "parse_rate": 1.0,
+      "validity_accuracy": 0.7,
+      "validity_macro_f1": 0.6703296703296704,
+      "class_f1": {
+        "valid": 0.5714285714285714,
+        "invalid": 0.7692307692307693
+      },
+      "structured_exact_accuracy": 0.4,
+      "invalid_count": 5,
+      "first_error_accuracy_on_invalid": 0.6,
+      "reason_accuracy_on_invalid": 0.4,
+      "joint_error_accuracy_on_invalid": 0.4,
+      "unique_predictions": 7,
+      "by_reason": {
+        "goal_not_reached": {
+          "count": 3,
+          "joint_accuracy": 0.6666666666666666
+        },
+        "obstacle_collision": {
+          "count": 1,
+          "joint_accuracy": 0.0
+        },
+        "out_of_bounds": {
+          "count": 1,
+          "joint_accuracy": 0.0
+        }
+      },
+      "metric_note": "Parse failures count as wrong; invalid metrics divide by ALL ground-truth invalid rows."
+    },
+    "added40": {
+      "count": 40,
+      "parse_rate": 1.0,
+      "validity_accuracy": 0.675,
+      "validity_macro_f1": 0.6484110885733604,
+      "class_f1": {
+        "valid": 0.5517241379310345,
+        "invalid": 0.7450980392156863
+      },
+      "structured_exact_accuracy": 0.35,
+      "invalid_count": 20,
+      "first_error_accuracy_on_invalid": 0.3,
+      "reason_accuracy_on_invalid": 0.5,
+      "joint_error_accuracy_on_invalid": 0.3,
+      "unique_predictions": 12,
+      "by_reason": {
+        "goal_not_reached": {
+          "count": 4,
+          "joint_accuracy": 0.5
+        },
+        "invalid_action_token": {
+          "count": 6,
+          "joint_accuracy": 0.3333333333333333
+        },
+        "obstacle_collision": {
+          "count": 5,
+          "joint_accuracy": 0.4
+        },
+        "out_of_bounds": {
+          "count": 5,
+          "joint_accuracy": 0.0
+        }
+      },
+      "metric_note": "Parse failures count as wrong; invalid metrics divide by ALL ground-truth invalid rows."
+    }
+  },
+  "predictions_sha256": "33d84c5bbaa887faf329a0af5be449b8292fdc9683262c85510c6f34be90b574",
+  "note": "Completed 3e-4 high-quality Train1000 model; 1e-4 ablation jobs failed before training due CUDA device unavailable and are not included."
+}
