@@ -158,6 +158,57 @@ and a diagnostic transition table were generated. See
 
 ![Frame-wise and video-depth comparison](assets/results/video_depth_comparison_frame030.jpg)
 
+### Part 3 Farneback temporal-fusion ablation
+
+Run the four-way 70-frame post-processing comparison from the saved raw VDA
+prediction. The command uses bidirectional Farneback flow and saves direct
+averaging, unfiltered flow warping, and motion/occlusion/depth-aware adaptive
+fusion. All visualizations reuse the frozen original-VDA clip range.
+
+```bash
+python scripts/run_optical_flow_fusion.py \
+  --frames data/davis_rollercoaster/frames \
+  --depths outputs/video_depth_anything_gpu/depths.npz \
+  --output-dir outputs/optical_flow_fusion_farneback \
+  --max-frames 70 --fps 24 \
+  --alpha 0.25 --fb-threshold 1.5 \
+  --photo-threshold 0.08 --depth-threshold 0.08
+```
+
+This produces raw floating-point ablations, per-transition diagnostics, a
+five-panel video, and a difficult-frame contact sheet for frames 30, 55, 56,
+65, and 66. Flow-aligned change is a diagnostic rather than a ground-truth
+accuracy metric. See [`docs/member_b_part3_results.md`](docs/member_b_part3_results.md).
+
+Optional extended experiments use the same saved VDA prediction:
+
+```bash
+# Cache bidirectional RAFT-Small flow on one CUDA device.
+CUDA_VISIBLE_DEVICES=1 TORCH_HOME=checkpoints/torch-cache \
+python scripts/compute_raft_small_flows.py \
+  --frames data/davis_rollercoaster/frames \
+  --output-dir outputs/raft_small_flows \
+  --max-frames 70 --width 640 --height 360 --device cuda
+
+# Re-run the fusion with cached RAFT flow.
+python scripts/run_optical_flow_fusion.py \
+  --frames data/davis_rollercoaster/frames \
+  --depths outputs/video_depth_anything_gpu/depths.npz \
+  --flow-pairs outputs/raft_small_flows/flows.npz \
+  --flow-backend raft-small \
+  --output-dir outputs/optical_flow_fusion_raft_small \
+  --max-frames 70 --fps 24 --alpha 0.25 \
+  --fb-threshold 1.5 --photo-threshold 0.08 --depth-threshold 0.08
+
+# Generate the application video from the selected Farneback result.
+python scripts/make_depth_blur_application.py \
+  --frames data/davis_rollercoaster/frames \
+  --original-depths outputs/video_depth_anything_gpu/depths.npz \
+  --improved-depths outputs/optical_flow_fusion_farneback/adaptive_fusion.npy \
+  --output outputs/depth_blur_farneback.mp4 \
+  --max-frames 70 --fps 24
+```
+
 ### CUDA one-command run
 
 Inside the CUDA-enabled `aiaa3201` environment, install the dependencies from
