@@ -57,6 +57,24 @@ Farneback adaptive fusion, and RAFT adaptive fusion. Do not select thresholds
 on evaluation sequences. Choose them on a separate development split and
 freeze them before running the test split.
 
+The official evaluator stores one inverse-depth NPY per RGB frame, while this
+project's fusion code consumes one `T x H x W` clip. Use the bridge without
+renaming or reordering frames:
+
+```bash
+python scripts/benchmark_fusion_io.py prepare \
+  --json-file data/benchmarks/vda_official/bonn/bonn_video.json \
+  --dataset bonn --sequence rgbd_bonn_synchronous \
+  --prediction-root outputs/benchmark_pilot/vda_small \
+  --output-dir outputs/benchmark_pilot/bonn_synchronous_clip
+
+python scripts/benchmark_fusion_io.py export \
+  --json-file data/benchmarks/vda_official/bonn/bonn_video.json \
+  --dataset bonn --sequence rgbd_bonn_synchronous \
+  --clip outputs/benchmark_pilot/bonn_synchronous_fusion/adaptive_fusion.npy \
+  --output-root outputs/benchmark_pilot/farneback_adaptive
+```
+
 For any reported comparison with the VDA paper, the repository's official
 `external/Video-Depth-Anything/benchmark/eval/eval.py` and `eval_tae.py` are
 the primary evaluators. This project evaluator is a transparent supplemental

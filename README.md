@@ -185,6 +185,8 @@ qualitative clip. The reusable evaluator reports AbsRel, RMSE, delta1,
 ground-truth depth-edge metrics, and an explicitly labelled flow-aligned
 temporal residual. Alignment rules and example commands are documented in
 [`docs/sota_evaluation_protocol.md`](docs/sota_evaluation_protocol.md).
+The first single-sequence end-to-end validation and its claim limitations are
+recorded in [`docs/benchmark_pilot_bonn.md`](docs/benchmark_pilot_bonn.md).
 
 Optional extended experiments use the same saved VDA prediction:
 

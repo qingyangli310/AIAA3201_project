@@ -10,4 +10,6 @@ einops>=0.4.1
 easydict>=1.10
 tqdm>=4.66
 PyYAML>=6.0
+natsort>=8.4
+scipy>=1.10
 
