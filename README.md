@@ -180,6 +180,12 @@ five-panel video, and a difficult-frame contact sheet for frames 30, 55, 56,
 65, and 66. Flow-aligned change is a diagnostic rather than a ground-truth
 accuracy metric. See [`docs/member_b_part3_results.md`](docs/member_b_part3_results.md).
 
+Ground-truth benchmark evaluation is intentionally separate from the supplied
+qualitative clip. The reusable evaluator reports AbsRel, RMSE, delta1,
+ground-truth depth-edge metrics, and an explicitly labelled flow-aligned
+temporal residual. Alignment rules and example commands are documented in
+[`docs/sota_evaluation_protocol.md`](docs/sota_evaluation_protocol.md).
+
 Optional extended experiments use the same saved VDA prediction:
 
 ```bash
