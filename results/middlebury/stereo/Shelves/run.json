@@ -1,0 +1,61 @@
+{
+  "metrics": {
+    "scene": "Shelves",
+    "mae_px": 1.8073737914944286,
+    "valid_ratio": 0.806532609852112,
+    "gt_valid_pixels": 328965,
+    "evaluated_pixels": 265321,
+    "inference_ms": 20.87300000130199
+  },
+  "parameters": {
+    "minDisparity": 0,
+    "numDisparities": 64,
+    "blockSize": 5,
+    "P1": 200,
+    "P2": 800,
+    "disp12MaxDiff": 1,
+    "preFilterCap": 31,
+    "uniquenessRatio": 10,
+    "speckleWindowSize": 50,
+    "speckleRange": 2,
+    "mode": 2
+  },
+  "calibration": {
+    "focal": 1349.525,
+    "baseline_mm": 176.506,
+    "doffs": 47.561,
+    "width": 738,
+    "height": 497,
+    "ndisp": 60
+  },
+  "data_dir": ".\\MiddEval3\\trainingQ\\Shelves",
+  "input_size_hw": [
+    497,
+    738
+  ],
+  "display_ranges": {
+    "disparity_px": [
+      14.006187438964844,
+      50.45298767089844
+    ],
+    "depth_m": [
+      0,
+      3.5921525955200195
+    ],
+    "error_px": [
+      0,
+      5
+    ]
+  },
+  "evaluation": "MAE on finite positive GT intersected with finite prediction >= 0; coverage denominator is all finite positive GT. No nonocc mask.",
+  "timing": "One CPU matcher.compute call after one warm-up; excludes I/O/preprocessing. Single-run timing, not a statistically robust benchmark.",
+  "device": "CPU",
+  "peak_gpu_memory_mb": null,
+  "opencv_threads": 18,
+  "precision": "OpenCV fixed-point disparity / 16; saved float32",
+  "python": "3.14.7",
+  "opencv": "5.0.0",
+  "numpy": "2.5.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+}

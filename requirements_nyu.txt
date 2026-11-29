@@ -1,0 +1,6 @@
+# 本机数据检查和评估依赖；GPU 模型环境另按 SERVER_NYU.md 安装。
+numpy
+scipy
+h5py
+pillow
+matplotlib

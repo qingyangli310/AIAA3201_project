@@ -1,0 +1,10 @@
+{
+  "count": 795,
+  "split": "train",
+  "abs_rel": 0.12086325771281935,
+  "rmse_m": 0.43639173409021365,
+  "delta1": 0.8825869894418925,
+  "inference_ms": 28.458583976092505,
+  "peak_gpu_allocated_mb": 493.4619140625,
+  "final_test_result": false
+}

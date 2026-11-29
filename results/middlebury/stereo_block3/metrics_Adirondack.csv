@@ -1,0 +1,2 @@
+scene,mae_px,valid_ratio,gt_valid_pixels,evaluated_pixels,inference_ms
+Adirondack,1.1915753210199784,0.8321499613995346,354918,295345,13.728199992328882

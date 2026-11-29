@@ -1,0 +1,62 @@
+{
+  "method": "StereoBM",
+  "metrics": {
+    "scene": "Jadeplant",
+    "mae_px": 3.1178627453402497,
+    "valid_ratio": 0.35199571473246494,
+    "gt_valid_pixels": 322967,
+    "evaluated_pixels": 113683,
+    "inference_ms": 7.59920000564307
+  },
+  "parameters": {
+    "blockSize": 9,
+    "minDisparity": 0,
+    "preFilterType": 1,
+    "preFilterSize": 9,
+    "preFilterCap": 31,
+    "textureThreshold": 15,
+    "uniquenessRatio": 10,
+    "speckleWindowSize": 50,
+    "speckleRange": 2,
+    "disp12MaxDiff": 1,
+    "numDisparities": 160
+  },
+  "calibration": {
+    "focal": 1823.297,
+    "baseline_mm": 380.135,
+    "doffs": 201.044,
+    "width": 659,
+    "height": 497,
+    "ndisp": 160
+  },
+  "data_dir": ".\\MiddEval3\\trainingQ\\Jadeplant",
+  "input_size_hw": [
+    497,
+    659
+  ],
+  "display_ranges": {
+    "disparity_px": [
+      9.73187255859375,
+      143.70977783203125
+    ],
+    "depth_m": [
+      0,
+      3.245696544647217
+    ],
+    "error_px": [
+      0,
+      5
+    ]
+  },
+  "evaluation": "MAE on finite positive GT intersected with finite prediction >= 0; coverage denominator is all finite positive GT. No nonocc mask.",
+  "timing": "One CPU matcher.compute call after one warm-up; excludes I/O/preprocessing. Single-run timing, not a statistically robust benchmark.",
+  "device": "CPU",
+  "peak_gpu_memory_mb": null,
+  "opencv_threads": 18,
+  "precision": "OpenCV fixed-point disparity / 16; saved float32",
+  "python": "3.14.7",
+  "opencv": "5.0.0",
+  "numpy": "2.5.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+}

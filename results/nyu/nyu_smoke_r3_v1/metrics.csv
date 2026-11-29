@@ -1,0 +1,2 @@
+image_id,abs_rel,rmse_m,delta1,valid_pixels,inference_ms,peak_gpu_allocated_mb,model_input_h,model_input_w
+2,0.17995260170574703,0.3223427604184584,0.8415492957746479,238560,40.17400999964593,493.4619140625,490,658

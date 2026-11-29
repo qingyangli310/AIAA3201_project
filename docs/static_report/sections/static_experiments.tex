@@ -1,0 +1,76 @@
+\section{Static Experiments}
+\subsection{Datasets and Evaluation Protocol}
+\paragraph{Middlebury.}
+We evaluate all 15 quarter-resolution training scenes. Let $G$ contain finite, positive ground-truth disparities and $P$ contain finite, nonnegative predicted disparities. We report
+\begin{align}
+\mathrm{MAE}&=\frac{1}{|G\cap P|}\sum_{x\in G\cap P}|d(x)-d^*(x)|,\\
+\mathrm{Coverage}&=\frac{|G\cap P|}{|G|}.
+\end{align}
+The evaluation uses the full valid ground truth. Metrics are computed separately per scene and averaged equally across scenes. MAE therefore needs to be interpreted together with coverage, because configurations can retain different pixel sets.
+
+\paragraph{NYU Depth V2.}
+We use the official split of 795 development images and 654 test images~\cite{silberman2012}. Ground truth comes from the filled \texttt{depths} field. Predictions are evaluated at $480\times640$ using Python crop \texttt{[45:471,41:601]}. We retain finite ground-truth depths strictly between 0.001 and 10 metres, clip predictions to $[0.001,10]$, and apply no per-image scale alignment.
+
+For valid pixels $V$, predicted depth $p$ and ground-truth depth $g$, the metrics are
+\begin{align}
+\mathrm{AbsRel}&=\frac{1}{|V|}\sum_{x\in V}\frac{|p(x)-g(x)|}{g(x)},\\
+\mathrm{RMSE}&=\sqrt{\frac{1}{|V|}\sum_{x\in V}(p(x)-g(x))^2}.
+\end{align}
+Threshold accuracy $\delta_1$ is the fraction of pixels for which $\max(p/g,g/p)<1.25$. We compute metrics per image and average images equally, including the per-image RMSE values.
+
+
+\subsection{Stereo Results and Parameter Effects}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{Scene-equal averages over 15 Middlebury scenes. Each MAE uses its own valid-prediction mask.}
+\label{tab:stereo}
+\begin{tabular}{lrr}
+\toprule
+Configuration & MAE (px) & Coverage (\%)\\
+\midrule
+BM baseline & 1.067 & 54.90\\
+BM speckle window 100 & 0.962 & 53.44\\
+SGBM baseline & 2.130 & 76.59\\
+SGBM uniqueness ratio 15 & 1.935 & 74.72\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:stereo} shows that baseline SGBM returns disparities at 21.69 percentage points more valid ground-truth pixels on average than baseline BM. BM has lower mean error on the pixels it retains. Their relative accuracy on identical pixels would require a shared validity mask.
+
+The parameter experiments show a similar tradeoff within each method. Increasing the BM speckle window from 50 to 100 reduces mean MAE by 0.105 pixels and coverage by 1.46 percentage points. Raising the SGBM uniqueness ratio from 10 to 15 reduces MAE by 0.195 pixels and coverage by 1.87 points. Both changes improve measured error while producing a less complete disparity map.
+
+\subsection{NYU Development Results}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{UniDepthV2 ViT-S results under the course protocol. Dashes mark the pending official test evaluation.}
+\label{tab:nyu}
+\begin{tabular}{lrrrr}
+\toprule
+Split & Images & AbsRel & RMSE (m) & $\delta_1$\\
+\midrule
+Development & 795 & 0.1209 & 0.4364 & 0.8826\\
+Test & 654 & --- & --- & ---\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:nyu} reports the completed 795-image development evaluation. Its averages match the saved per-image records.
+
+Figure~\ref{fig:typical} shows image 0004, ranked 394th of 795 by development AbsRel. Its AbsRel is 0.0968, RMSE is 0.363 metres, and $\delta_1$ is 0.9833. This case provides a qualitative example near the median error rank with a visible range of indoor depths.
+
+The official 654-image test evaluation is pending. Its results will be added using the same checkpoint, resolution level, and evaluation protocol, with the execution device and precision recorded for the actual test run.
+
+
+\subsection{Failure Analysis}
+\paragraph{Stereo coverage near the image boundary.}
+In Adirondack (Figure~\ref{fig:stereo}), tuned BM and SGBM have fully invalid prefixes of 83 and 80 columns, respectively. Within the first 80 columns, 39,604 pixels have valid ground truth. Of these, 8,320 project beyond the left edge of the right image according to $x_{\mathrm{right}}=x_{\mathrm{left}}-d^*$. The other 31,284 project within horizontal bounds and still receive invalid SGBM predictions. This count identifies a contribution from limited overlap while showing that matching support and other constraints also need consideration. The saved final disparity maps do not identify which individual constraint rejected each pixel.
+
+\paragraph{Local monocular depth overestimation.}
+Image 0457 has the highest development AbsRel, at 0.9352, and an RMSE of 3.293 metres (Figure~\ref{fig:failure}). In the manually selected opening region, mean ground-truth depth is 2.124 metres and mean clipped prediction is 6.958 metres. This region contributes 56.8\% of the image's total evaluated absolute error. This region exhibits severe overestimation. Bright appearance, reflections, and ambiguous cues are possible contributors that require controlled experiments to isolate.
+
+
+\subsection{Efficiency and Discussion}
+The NYU development run takes a mean 28.46 ms per image after warm-up on an RTX 3080, with approximately 493 MiB peak PyTorch allocated GPU memory. Timing synchronizes CUDA around inference and includes preprocessing and postprocessing inside the official inference call. It excludes disk I/O and input CPU-to-GPU transfer. These measurements describe the recorded GPU development run. CPU test timing, if used, will be reported with its own execution configuration.
+
+The stereo pipeline runs on CPU. Its saved matcher-compute timings each use a single measurement after warm-up. The results show the tradeoff between coverage and error for stereo and the importance of per-image analysis for monocular depth. The official NYU test run remains to be completed.

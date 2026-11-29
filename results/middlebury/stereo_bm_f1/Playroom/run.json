@@ -1,0 +1,62 @@
+{
+  "method": "StereoBM",
+  "metrics": {
+    "scene": "Playroom",
+    "mae_px": 1.283893636906536,
+    "valid_ratio": 0.5849145929183295,
+    "gt_valid_pixels": 314728,
+    "evaluated_pixels": 184089,
+    "inference_ms": 8.204499958083034
+  },
+  "parameters": {
+    "blockSize": 15,
+    "minDisparity": 0,
+    "preFilterType": 1,
+    "preFilterSize": 9,
+    "preFilterCap": 31,
+    "textureThreshold": 10,
+    "uniquenessRatio": 5,
+    "speckleWindowSize": 50,
+    "speckleRange": 2,
+    "disp12MaxDiff": 1,
+    "numDisparities": 96
+  },
+  "calibration": {
+    "focal": 1004.821,
+    "baseline_mm": 342.789,
+    "doffs": 69.796,
+    "width": 699,
+    "height": 476,
+    "ndisp": 83
+  },
+  "data_dir": ".\\MiddEval3\\trainingQ\\Playroom",
+  "input_size_hw": [
+    476,
+    699
+  ],
+  "display_ranges": {
+    "disparity_px": [
+      9.757080078125,
+      73.57758331298828
+    ],
+    "depth_m": [
+      0,
+      4.132051467895508
+    ],
+    "error_px": [
+      0,
+      5
+    ]
+  },
+  "evaluation": "MAE on finite positive GT intersected with finite prediction >= 0; coverage denominator is all finite positive GT. No nonocc mask.",
+  "timing": "One CPU matcher.compute call after one warm-up; excludes I/O/preprocessing. Single-run timing, not a statistically robust benchmark.",
+  "device": "CPU",
+  "peak_gpu_memory_mb": null,
+  "opencv_threads": 18,
+  "precision": "OpenCV fixed-point disparity / 16; saved float32",
+  "python": "3.14.7",
+  "opencv": "5.0.0",
+  "numpy": "2.5.3",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel"
+}

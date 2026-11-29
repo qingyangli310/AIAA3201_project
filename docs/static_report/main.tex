@@ -1,0 +1,20 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{graphicx,amsmath,amssymb,booktabs,xcolor}
+\definecolor{cvprblue}{rgb}{0.21,0.49,0.74}
+\usepackage[breaklinks,colorlinks,allcolors=cvprblue]{hyperref}
+\def\confName{CVPR}
+\def\confYear{2027}
+\title{Static Depth Estimation on Middlebury and NYU Depth V2}
+\author{Your Name \quad Teammate Name\\Your University\\AIAA3201 Introduction to Computer Vision}
+\begin{document}
+\maketitle
+We evaluate stereo geometry on Middlebury and pretrained monocular metric depth on NYU Depth V2. The stereo experiments examine the tradeoff between disparity error and valid coverage. The monocular experiments examine metric accuracy and the spatial concentration of large errors on development images.
+\input{sections/static_method}
+\input{sections/static_experiments}
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\end{document}

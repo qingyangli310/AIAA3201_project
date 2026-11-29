@@ -2,3 +2,35 @@ __pycache__/
 *.pyc
 outputs/
 logs/
+
+# Static depth data and local artifacts
+# Data, weights and generated full predictions
+/data/
+/MiddEval3/
+/weights/
+/third_party/
+/outputs/
+/tmp/
+/cv_final_project/
+/evalboard/
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.npy
+*.npz
+*.mat
+*.pth
+*.pt
+*.safetensors
+*.tar
+*.gz
+*.zip
+*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.DS_Store
+Thumbs.db

@@ -1,0 +1,35 @@
+\section{Static Depth Estimation}
+\subsection{Stereo Correspondence and Metric Conversion}
+We use OpenCV StereoBM and StereoSGBM~\cite{opencv,hirschmuller2008} to estimate disparity from rectified grayscale pairs in the Middlebury quarter-resolution training set~\cite{middlebury}. StereoBM compares local image blocks, while StereoSGBM aggregates matching costs along multiple paths with penalties for disparity changes. The baseline block sizes are $9\times9$ and $5\times5$, respectively. SGBM uses smoothness penalties $P_1=200$ and $P_2=800$. Both baselines use uniqueness ratio 10, speckle window size 50, and minimum disparity zero. The search range is derived from each scene's calibration and rounded up to a multiple of 16.
+
+OpenCV returns fixed-point disparity, which we divide by 16 to obtain disparity $d$ in pixels. We recover depth $Z$ in metres using
+\begin{equation}
+Z=\frac{fB}{1000(d+d_{\mathrm{offs}})},
+\end{equation}
+where $f$ is focal length in pixels, $B$ is the baseline in millimetres, and $d_{\mathrm{offs}}$ is the calibrated disparity offset. We use the calibration corresponding to the quarter-resolution images. Predicted disparity is valid when finite and nonnegative. Depth conversion additionally requires a positive denominator.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/stereo_adirondack.png}
+\caption{Adirondack RGB, ground-truth disparity, BM with speckle window 100, and SGBM with uniqueness ratio 15. Black marks invalid disparity. Disparity panels share a ground-truth-derived display range.}
+\label{fig:stereo}
+\end{figure*}
+
+\subsection{RGB Only Monocular Metric Depth}
+We use pretrained UniDepthV2 ViT-S~\cite{piccinelli2025,unidepthcode} to predict depth in metres from a single RGB image. Inference uses the official \texttt{infer(rgb)} interface with resolution level 3. The original RGB resolution is $480\times640$, and the recorded encoder input is $490\times658$. We use the pretrained weights directly and supply RGB as the model input. Ground-truth depth and camera intrinsics are excluded from inference inputs.
+
+We save raw float32 predictions before evaluation clipping. Execution follows the official normalization and autocast defaults. The development run used PyTorch 2.5.1 with CUDA 12.4 on an RTX 3080.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nyu_typical.png}
+\caption{NYU development image 0004. RGB, ground truth, prediction, and absolute error are shown. Ground truth and prediction share a 0--6 m scale. Error display spans 0--1 m. Gray marks unevaluated pixels.}
+\label{fig:typical}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/nyu_failure.png}
+\caption{NYU development image 0457. Gold marks the manually inspected opening region. Depth panels share a 0--10 m scale and the absolute-error display spans 0--6 m. Display limits affect visualization only.}
+\label{fig:failure}
+\end{figure*}
