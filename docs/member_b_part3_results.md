@@ -1,5 +1,11 @@
 # Member B Part 3: Farneback temporal fusion
 
+> Update: robust scale/shift, two-sided fusion, boundary protection, and the
+> `t±1,t±2` window have now also been implemented and evaluated on this clip
+> and a 110-frame Bonn RGB-D pilot. The selected extension is non-recursive
+> two-sided fusion. See
+> [`advanced_temporal_ablation.md`](advanced_temporal_ablation.md).
+
 ## Experiment record
 
 - Git commit before the working-tree implementation: `2257cecd1b5c9f334aabd1a0de5f8bfe8e6dcf25`.

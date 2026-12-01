@@ -89,3 +89,13 @@ new design before test evaluation, and run multiple official Bonn/ScanNet or
 Sintel sequences. A learned confidence/residual refiner is justified only if
 it improves ground-truth temporal residual while maintaining AbsRel, delta1,
 and edge metrics on held-out sequences.
+
+## Advanced non-recursive extensions
+
+The follow-up experiment also evaluated robust scale/shift, two-sided
+`t-1,t+1` fusion, explicit 3-pixel boundary protection, and a `t±1,t±2`
+window on the same 110 frames. Two-sided fusion reduced the independent RAFT
+temporal residual from 0.017007 to 0.016874 while slightly improving AbsRel,
+delta1, and edge AbsRel. Radius two produced the best AbsRel (0.047504), while
+scale/shift was effectively neutral. The full protocol and table are in
+[`advanced_temporal_ablation.md`](advanced_temporal_ablation.md).

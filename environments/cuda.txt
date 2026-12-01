@@ -13,3 +13,7 @@ PyYAML>=6.0
 natsort>=8.4
 scipy>=1.10
 
+# External 2026 baseline: install from the official checkout with `uv sync`.
+# https://github.com/apple-aiml-research/ml-depth-pro-2
+# Run scripts/run_depth_pro_2.py with that checkout's .venv/bin/python.
+

@@ -217,6 +217,22 @@ python scripts/make_depth_blur_application.py \
   --max-frames 70 --fps 24
 ```
 
+The advanced ablation adds robust scale/shift, two-sided `t-1,t+1` fusion,
+3-pixel boundary protection, and a non-recursive `t±1,t±2` window. Run all
+generation steps with:
+
+```bash
+bash scripts/run_advanced_temporal_experiments.sh
+```
+
+On both the 70-frame clip and the 110-frame Bonn ground-truth pilot, the simple
+two-sided method gives the strongest temporal result. Scale/shift is nearly
+identity and does not help these sequences; the radius-two version gives a
+smaller but consistent improvement over the existing adaptive method. Exact
+cross-flow and ground-truth results, visual checks, limitations, and the final
+method decision are in
+[`docs/advanced_temporal_ablation.md`](docs/advanced_temporal_ablation.md).
+
 ### CUDA one-command run
 
 Inside the CUDA-enabled `aiaa3201` environment, install the dependencies from
@@ -235,6 +251,13 @@ It is strict about 100 frames by default. Until the instructor resolves the
 ```bash
 ALLOW_SHORT_CLIP=1 bash scripts/run_member_b_cuda.sh
 ```
+
+The optional current external baseline is documented in
+`docs/depth_pro_2_experiment.md`. It uses the official Depth Pro 2-S video API;
+`scripts/run_depth_pro_2.py` records metric predictions, throughput, focal
+length, and peak CUDA memory, while `scripts/compare_video_depth_baselines.py`
+provides a fixed-protocol temporal diagnostic across VDA, fusion, and Depth Pro
+2-S without per-frame scale fitting.
 
 ## Completed video milestone
 
