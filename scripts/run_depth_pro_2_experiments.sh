@@ -34,7 +34,8 @@ CUDA_VISIBLE_DEVICES="${CUDA_DEVICE}" "${DP2_PYTHON}" scripts/run_depth_pro_2.py
 PYTHONPATH=src "${PROJECT_PYTHON}" scripts/compare_video_depth_baselines.py \
   --frames data/davis_rollercoaster/frames \
   --reference-vda outputs/video_depth_anything_gpu/depths.npz \
-  --method farneback=outputs/optical_flow_fusion_farneback/adaptive_fusion.npy=proximity \
+  --method current_adaptive=outputs/advanced_temporal_ablation/current_adaptive.npy=proximity \
+  --method bidirectional=outputs/advanced_temporal_ablation/bidirectional.npy=proximity \
   --method depth_pro_2_s=outputs/depth_pro_2_s_rollercoaster/depths_metric.npz=metric_depth \
   --flow-pairs outputs/raft_small_flows/flows.npz \
   --max-frames 70 --output outputs/depth_pro_2_s_rollercoaster/comparison.json

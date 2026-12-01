@@ -257,7 +257,10 @@ The optional current external baseline is documented in
 `scripts/run_depth_pro_2.py` records metric predictions, throughput, focal
 length, and peak CUDA memory, while `scripts/compare_video_depth_baselines.py`
 provides a fixed-protocol temporal diagnostic across VDA, fusion, and Depth Pro
-2-S without per-frame scale fitting.
+2-S without per-frame scale fitting. The completed A6000 results show sharp
+boundaries but worse temporal change on the 70-frame clip and a substantial
+raw metric-scale error on the Bonn pilot; see the linked experiment document
+for the measured tables and limitations.
 
 ## Completed video milestone
 

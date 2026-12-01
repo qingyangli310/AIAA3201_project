@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import time
@@ -62,6 +63,11 @@ def main() -> None:
         raise FileNotFoundError(video_path)
     if args.window < 1 or not 0 <= args.overlap < args.window:
         raise ValueError("Require window >= 1 and 0 <= overlap < window")
+
+    # The official loader resolves local checkpoints from ./checkpoints.
+    # Enter the official checkout after all user paths have been resolved so a
+    # prepared offline checkpoint is used instead of an implicit re-download.
+    os.chdir(repo)
 
     import av
     import cv2
