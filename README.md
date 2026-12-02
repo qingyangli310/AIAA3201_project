@@ -262,6 +262,13 @@ boundaries but worse temporal change on the 70-frame clip and a substantial
 raw metric-scale error on the Bonn pilot; see the linked experiment document
 for the measured tables and limitations.
 
+VeloDepth was also reproduced from its official checkpoint on the same 70-frame
+clip and the Bonn pilot. It is temporally stronger on Bonn but less spatially
+accurate than the selected VDA result. GemDepth, ICDepth, StableDPT, and
+DepthSync have different public-artifact or hardware constraints; the exact
+executed/blocked status is recorded in
+[`docs/external_video_depth_baselines.md`](docs/external_video_depth_baselines.md).
+
 ## Completed video milestone
 
 The Member B Part 1 and Part 2 pipeline now:
