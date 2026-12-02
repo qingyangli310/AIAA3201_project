@@ -10,15 +10,16 @@ method; external models are context, not ablations of the proposed plug-in.
 | --- | --- | --- | --- |
 | Depth Pro 2-S | Official code | Public | Complete: 70-frame clip and Bonn 110-frame pilot |
 | VeloDepth | Official code | Public, 1.6 GB | Complete: 70-frame clip and Bonn 110-frame pilot |
-| GemDepth | Official code | Public, 2.84 GB | Repository and weight prepared; full run requires at least about 15 GB free VRAM even with the authors' lowest documented configuration |
-| ICDepth | Official code | Gated | Repository cloned; blocked because `Alexhe101/WanxDepth` requires accepting access terms and the CUDA account has no Hugging Face token |
+| GemDepth | Official code | Public, 2.84 GB | Complete: 70 frames and Bonn 110 frames, reduced input size 280 and 8-frame window |
+| ICDepth | Official code | Actual endpoint currently publicly redirects | Download and environment preparation in progress; inference not complete |
 | StableDPT | Paper only found | Not released | Not executable from public artifacts found on the check date |
 | DepthSync | Paper/project page only found | Not released | Not executable from public artifacts found on the check date |
 
 StableDPT and DepthSync must not be listed as locally reproduced methods.
-ICDepth can only continue after the user accepts the model license and provides
-an authenticated Hugging Face session. These are artifact/access constraints,
-not CUDA implementation failures.
+Although the ICDepth README describes gated access, the actual checkpoint URL
+returned a public HTTP 302 redirect on 2026-12-02 and its download was started.
+The earlier access-blocked classification was premature; successful full weight
+download and model inference still need verification.
 
 ## VeloDepth execution record
 
@@ -91,10 +92,38 @@ support one universal SOTA ranking.
 
 ## Remaining execution conditions
 
-- GemDepth: wait for at least 15 GB free VRAM for its documented 8-frame
-  configuration, or label any smaller emergency configuration as nonstandard.
-- ICDepth: accept the model access conditions at
-  `https://huggingface.co/Alexhe101/WanxDepth`, then authenticate on CUDA.
+- GemDepth: completed with a reduced 280-pixel input and official 8-frame window;
+  larger/default resolution remains a separate experiment.
+- ICDepth: finish the multi-component weight downloads and dependency setup,
+  then verify inference before reporting results.
 - StableDPT and DepthSync: require an official code/weight release or a new
   implementation effort; the papers alone are insufficient for a fair run.
+
+## GemDepth reduced-resolution experiment
+
+Official commit: `652865b0ed20e727784a6b77314da1dca2f14e36`.
+The official checkpoint loaded strictly without missing/unexpected keys. The
+runner uses `INFER_LEN=8`, `OVERLAP=4`, `KEYFRAMES=[0,3,6,7]`, `INTERP_LEN=2`
+and input size 280, with PyTorch 2.5.1+cu121. The window follows the authors'
+lowest-memory option; the reduced input resolution differs from default 518.
+The optional compiled RoPE extension is absent, so PyTorch RoPE is used.
+
+| Clip | Frames | FPS | Peak allocated memory |
+| --- | ---: | ---: | ---: |
+| Rollercoaster | 70 | 5.06 | 5236.7 MB |
+| Bonn synchronous | 110 | 4.20 | 4796.7 MB |
+
+Bonn uses the same sequence-level inverse-depth scale/shift and independent
+RAFT evaluator as VDA:
+
+| Method | AbsRel down | delta1 up | Edge AbsRel down | OPW down | Temporal residual down |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| VDA two-sided Part 3 | 0.047507 | 0.982678 | 0.094139 | 0.010358 | 0.016874 |
+| GemDepth, input 280/window 8 | **0.033566** | **0.990900** | **0.068960** | **0.008145** | **0.012801** |
+
+GemDepth improves both accuracy and temporal residual on this pilot despite the
+reduced input resolution. This is one development sequence, not a full public
+benchmark result. Larger-resolution testing and additional sequences are needed
+before generalizing the ranking. Use `scripts/run_gemdepth.py` to reproduce
+the exact recorded configuration.
 
