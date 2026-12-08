@@ -89,3 +89,7 @@ depth units, invalid-depth rule, camera intrinsics/poses or flow provenance,
 and a checksum for the prepared manifest. Disk space is also constrained, so
 start with one compact benchmark and add further datasets only after validating
 the full protocol.
+
+## Depth Pro 2-H+ on Sintel
+
+See the [23-sequence H+ comparison](experiments/sintel_hplus/README.md) for the paired results, inference runtime metadata, and evaluation code.

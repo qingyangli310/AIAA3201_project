@@ -1,0 +1,172 @@
+{
+  "baseline_x100": 1.5540300772327469,
+  "fused_x100": 1.2981245645439838,
+  "improvement": 0.16467217490697006,
+  "improvement_bootstrap_95_percentile": [
+    0.0913415396372151,
+    0.24228407853661876
+  ],
+  "sequences": [
+    {
+      "sequence": "alley_1",
+      "tracks": 433795,
+      "steps": 14279190,
+      "baseline_x100": 0.6307162564946154,
+      "fused_x100": 0.388644412549286
+    },
+    {
+      "sequence": "alley_2",
+      "tracks": 438245,
+      "steps": 11484462,
+      "baseline_x100": 0.9072093455583065,
+      "fused_x100": 0.5345572777903329
+    },
+    {
+      "sequence": "ambush_2",
+      "tracks": 294668,
+      "steps": 1054209,
+      "baseline_x100": 4.135439201023353,
+      "fused_x100": 3.193671055781947
+    },
+    {
+      "sequence": "ambush_4",
+      "tracks": 445696,
+      "steps": 2019301,
+      "baseline_x100": 4.845343983223997,
+      "fused_x100": 4.572238694559817
+    },
+    {
+      "sequence": "ambush_5",
+      "tracks": 408801,
+      "steps": 6934494,
+      "baseline_x100": 0.8470953625272355,
+      "fused_x100": 0.7007477507781168
+    },
+    {
+      "sequence": "ambush_6",
+      "tracks": 381873,
+      "steps": 2076206,
+      "baseline_x100": 1.3657699376943488,
+      "fused_x100": 1.7898072731759487
+    },
+    {
+      "sequence": "ambush_7",
+      "tracks": 445098,
+      "steps": 15417711,
+      "baseline_x100": 0.4775603628200149,
+      "fused_x100": 0.27751851209834716
+    },
+    {
+      "sequence": "bamboo_1",
+      "tracks": 430173,
+      "steps": 13603528,
+      "baseline_x100": 2.288341686844718,
+      "fused_x100": 1.624254762456724
+    },
+    {
+      "sequence": "bamboo_2",
+      "tracks": 431330,
+      "steps": 13917089,
+      "baseline_x100": 2.549645345901409,
+      "fused_x100": 1.8846936871006792
+    },
+    {
+      "sequence": "bandage_1",
+      "tracks": 426680,
+      "steps": 12392352,
+      "baseline_x100": 0.4665683349288986,
+      "fused_x100": 0.3831982628901234
+    },
+    {
+      "sequence": "bandage_2",
+      "tracks": 433616,
+      "steps": 14373784,
+      "baseline_x100": 0.6515960776851747,
+      "fused_x100": 0.5096197340270608
+    },
+    {
+      "sequence": "cave_2",
+      "tracks": 405610,
+      "steps": 3852876,
+      "baseline_x100": 3.1211666372180336,
+      "fused_x100": 2.5129007327246775
+    },
+    {
+      "sequence": "cave_4",
+      "tracks": 392110,
+      "steps": 5022666,
+      "baseline_x100": 1.9586044177133415,
+      "fused_x100": 1.447204900104083
+    },
+    {
+      "sequence": "market_2",
+      "tracks": 423856,
+      "steps": 10445196,
+      "baseline_x100": 1.1606103481029593,
+      "fused_x100": 0.88974228450359
+    },
+    {
+      "sequence": "market_5",
+      "tracks": 377805,
+      "steps": 2112415,
+      "baseline_x100": 2.6460758084239955,
+      "fused_x100": 2.9610376061176598
+    },
+    {
+      "sequence": "market_6",
+      "tracks": 356415,
+      "steps": 2534557,
+      "baseline_x100": 2.868785133588606,
+      "fused_x100": 2.8240136999112493
+    },
+    {
+      "sequence": "mountain_1",
+      "tracks": 426873,
+      "steps": 11712813,
+      "baseline_x100": 1.1479912984233136,
+      "fused_x100": 0.9354022014329124
+    },
+    {
+      "sequence": "shaman_2",
+      "tracks": 436435,
+      "steps": 16088078,
+      "baseline_x100": 0.5965134643428275,
+      "fused_x100": 0.46085897247518764
+    },
+    {
+      "sequence": "shaman_3",
+      "tracks": 436546,
+      "steps": 13119027,
+      "baseline_x100": 0.6844877101185186,
+      "fused_x100": 0.5552034208066619
+    },
+    {
+      "sequence": "sleeping_1",
+      "tracks": 432686,
+      "steps": 12315440,
+      "baseline_x100": 0.47586959150524544,
+      "fused_x100": 0.3538877522019909
+    },
+    {
+      "sequence": "sleeping_2",
+      "tracks": 438880,
+      "steps": 15835530,
+      "baseline_x100": 0.4702965656245426,
+      "fused_x100": 0.29890175792091916
+    },
+    {
+      "sequence": "temple_2",
+      "tracks": 342826,
+      "steps": 6500777,
+      "baseline_x100": 2.1910584543357423,
+      "fused_x100": 1.290992896956749
+    },
+    {
+      "sequence": "temple_3",
+      "tracks": 406977,
+      "steps": 5719123,
+      "baseline_x100": 0.5521829557177929,
+      "fused_x100": 0.5731876146826483
+    }
+  ]
+}
