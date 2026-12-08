@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run only the visibility-gated bidirectional fusion candidate."""
+"""Run visibility-gated bidirectional fusion with optional same-layer sampling."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 from aiaa3201.advanced_temporal_fusion import AdvancedFusionConfig, fuse_advanced_clip
-from aiaa3201.temporal_fusion import FusionConfig, resize_gray
+from aiaa3201.temporal_fusion import FusionConfig, remap_with_flow, resize_gray
 from aiaa3201.video import load_depth_clip
 
 
@@ -40,6 +40,8 @@ def main() -> None:
     parser.add_argument("--fb-threshold", type=float, default=1.5)
     parser.add_argument("--photo-threshold", type=float, default=0.08)
     parser.add_argument("--depth-threshold", type=float, default=0.08)
+    parser.add_argument("--same-layer-warp", action="store_true",
+                        help="Avoid averaging foreground and background when warping inverse depth")
     parser.add_argument("--boundary-protection", action="store_true")
     parser.add_argument("--boundary-weight-scale", type=float, default=0.5)
     parser.add_argument("--boundary-dilation", type=int, default=3)
@@ -89,9 +91,20 @@ def main() -> None:
         include_fb_boundary=not args.exclude_fb_boundary,
         motion_scale_pixels=args.motion_scale_pixels,
     )
-    clip, records = fuse_advanced_clip(
-        depths, gray, list(zip(backward, forward)), base, advanced
-    )
+    flow_pairs = list(zip(backward, forward, strict=True))
+    if args.same_layer_warp:
+        from aiaa3201.edge_aware_warp import warp_same_layer
+
+        sampling = dict(edge_ratio=1.15, match_ratio=1.15, min_layer_weight=0.25,
+                        depth_floor=max(1e-5, float(np.percentile(depths, 99)) * 1e-3))
+
+        def sample_depth(neighbor, flow, current):
+            warped, valid, _ = warp_same_layer(neighbor, flow, current, remap=remap_with_flow, **sampling)
+            return warped, valid
+
+        clip, records = fuse_advanced_clip(depths, gray, flow_pairs, base, advanced, depth_sampler=sample_depth)
+    else:
+        clip, records = fuse_advanced_clip(depths, gray, flow_pairs, base, advanced)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     np.save(args.output, clip)
     metadata = {
@@ -103,6 +116,8 @@ def main() -> None:
         ),
         "frame_records": records,
     }
+    if args.same_layer_warp:
+        metadata["same_layer_sampling"] = sampling
     args.output.with_suffix(".json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(json.dumps(metadata, indent=2))
 

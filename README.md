@@ -10,6 +10,9 @@ This repository contains the team implementation for:
 - Video Depth Anything-Small inference;
 - one lightweight improvement and a depth-aware application.
 
+See the [H+ same-layer sampling experiment](docs/experiments/sintel_hplus/README.md#same-layer-sampling-follow-up)
+for the implementation, reproduction commands, and 23-sequence Sintel results.
+
 ## Team workflow
 
 Read [TEAM_STANDARD.md](TEAM_STANDARD.md) before adding code. The two main work

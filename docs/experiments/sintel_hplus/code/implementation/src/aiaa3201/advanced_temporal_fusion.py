@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Callable, Sequence
 
 import cv2
 import numpy as np
@@ -181,9 +181,13 @@ def neighbor_candidate(
     base: FusionConfig,
     advanced: AdvancedFusionConfig,
     distance: int,
+    depth_sampler: Callable[[np.ndarray, np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict[str, float | np.ndarray]]:
     """Warp, optionally align, and confidence-gate one temporal neighbor."""
-    warped_depth, valid_depth = remap_with_flow(neighbor_depth, current_to_neighbor)
+    if depth_sampler is None:
+        warped_depth, valid_depth = remap_with_flow(neighbor_depth, current_to_neighbor)
+    else:
+        warped_depth, valid_depth = depth_sampler(neighbor_depth, current_to_neighbor, current_depth)
     warped_gray, valid_gray = remap_with_flow(neighbor_gray, current_to_neighbor)
     fb_error, valid_cycle = forward_backward_error(current_to_neighbor, neighbor_to_current)
     photo_error = np.abs(
@@ -278,6 +282,8 @@ def fuse_advanced_clip(
     flow_pairs: Sequence[tuple[np.ndarray, np.ndarray]],
     base: FusionConfig,
     advanced: AdvancedFusionConfig,
+    *,
+    depth_sampler: Callable[[np.ndarray, np.ndarray, np.ndarray], tuple[np.ndarray, np.ndarray]] | None = None,
 ) -> tuple[np.ndarray, list[dict[str, float]]]:
     """Fuse a clip from raw, non-recursive neighbors at radius one or two."""
     base.validate()
@@ -323,6 +329,7 @@ def fuse_advanced_clip(
                 base,
                 advanced,
                 abs(offset),
+                depth_sampler,
             )
             weight[~composed_valid] = 0.0
             numerator += weight * candidate
