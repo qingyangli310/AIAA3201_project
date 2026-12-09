@@ -1,5 +1,214 @@
-# AIAA3201_project
+# AIAA 3201 Project 3
+
+Monocular metric depth estimation and video consistency.
 
 The [Verification research data](verification/README.md) directory contains the
 frozen high-quality 6×6 path-verification development and exploratory training
 sets, their construction code, and the best completed local evaluation record.
+
+This repository contains the team implementation for:
+
+- Middlebury stereo geometry baselines;
+- NYU Depth V2 metric-depth evaluation;
+- frame-wise Depth Anything V2-Small inference;
+- Video Depth Anything-Small inference;
+- one lightweight improvement and a depth-aware application.
+
+## Team workflow
+
+Read [TEAM_STANDARD.md](TEAM_STANDARD.md) before adding code. The two main work
+streams are:
+
+- `feat/static-depth`: stereo and single-image metric depth;
+- `feat/video-depth`: frame-wise and temporally consistent video depth.
+
+Do not commit datasets, checkpoints, full predictions, or generated videos.
+
+## Repository layout
+
+```text
+configs/       Reproducible experiment configurations
+docs/          Protocols, experiment records, and setup notes
+scripts/       User-facing command-line entry points
+src/           Shared Python package
+tests/         Small deterministic tests
+assets/        Small figures suitable for the public repository
+data/          Local datasets (ignored)
+checkpoints/   Local pretrained weights (ignored)
+outputs/       Local experiment outputs (ignored)
+external/      Local official repositories (ignored)
+```
+
+## Member B: video quick start
+
+Create a lightweight environment for the project utilities:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+Clone the two official model repositories locally:
+
+```bash
+mkdir -p external
+git clone https://github.com/DepthAnything/Depth-Anything-V2.git external/Depth-Anything-V2
+git clone https://github.com/DepthAnything/Video-Depth-Anything.git external/Video-Depth-Anything
+```
+
+Install each official repository according to its own README and place the
+Small checkpoints in its `checkpoints/` directory. The project uses official
+preprocessing; the local scripts only standardize frames, raw outputs, timing,
+and visualization.
+
+The course target is 100 frames. The linked upstream clip currently contains
+only 70, so the current reproducible run extracts every available frame at the
+original frame rate and records the short source without duplicating frames:
+
+```bash
+python scripts/extract_video_frames.py \
+  --video external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --output-dir data/davis_rollercoaster/frames \
+  --max-frames 100 --allow-short-clip --overwrite
+```
+
+The extracted metadata reports 70 frames, 960 x 540, 24 fps, and 2.916667
+seconds. See [`docs/open_questions.md`](docs/open_questions.md).
+
+Run frame-wise Depth Anything V2-Small while preserving raw floating-point
+predictions:
+
+```bash
+python scripts/run_depth_anything_v2.py \
+  --repo external/Depth-Anything-V2 \
+  --frames data/davis_rollercoaster/frames \
+  --output-dir outputs/depth_anything_v2 \
+  --encoder vits --input-size 518 --max-frames 70 --warmup-frames 3
+```
+
+Create fixed-range color frames and the RGB/depth comparison video. The 1st
+and 99th percentiles are computed once over the complete 70-frame prediction,
+then frozen for every frame:
+
+```bash
+python scripts/make_video_comparison.py \
+  --frames data/davis_rollercoaster/frames \
+  --depths outputs/depth_anything_v2/depths.npy \
+  --output outputs/depth_anything_v2/rgb_depth_comparison.mp4 \
+  --visualization-dir outputs/depth_anything_v2/visualizations \
+  --label "Depth Anything V2-Small" --fps 24 --max-frames 70
+```
+
+Generate a diagnostic shortlist for visual flicker inspection. This is not a
+temporal-accuracy metric because it does not separate camera/object motion:
+
+```bash
+python scripts/analyze_framewise_temporal.py \
+  --depths outputs/depth_anything_v2/depths.npy \
+  --output-dir outputs/depth_anything_v2 \
+  --max-frames 70 --top-k 5
+```
+
+### Part 1 frame-wise baseline status
+
+The 70 available frames have been processed with the official
+Depth Anything V2-Small checkpoint. The output is relative depth, not meters.
+The reproducibility record and measured CPU/A6000 CUDA results are in
+[`docs/member_b_part1_results.md`](docs/member_b_part1_results.md).
+
+![Depth Anything V2-Small representative result](assets/results/depth_anything_v2_frame030.jpg)
+
+Run offline Video Depth Anything-Small with the course-required settings:
+
+```bash
+python scripts/run_video_depth_anything.py \
+  --repo external/Video-Depth-Anything \
+  --video external/Video-Depth-Anything/assets/example_videos/davis_rollercoaster.mp4 \
+  --output-dir outputs/video_depth_anything_gpu \
+  --encoder vits --input-size 518 --max-len 100 --max-res 640 \
+  --require-cuda --allow-short-clip
+```
+
+The official frame-wise video demo normalizes every frame independently. Do
+not use that visualization for the report. Generate report videos with
+`scripts/make_video_comparison.py`, which freezes one normalization range over
+the full clip.
+
+Create the synchronized three-panel comparison and the adjacent-change
+diagnostic:
+
+```bash
+python scripts/make_three_panel_comparison.py \
+  --frames data/davis_rollercoaster/frames \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output outputs/comparison_gpu/da_v2_vs_vda.mp4 \
+  --fps 24 --max-frames 70
+
+python scripts/compare_temporal_diagnostics.py \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output-dir outputs/comparison_gpu --max-frames 70
+```
+
+Export three report-ready case studies using the same frozen clip-level
+normalization as the comparison video:
+
+```bash
+python scripts/export_video_case_studies.py \
+  --frames data/davis_rollercoaster/frames \
+  --framewise-depths outputs/depth_anything_v2_gpu/depths.npy \
+  --video-depths outputs/video_depth_anything_gpu/depths.npz \
+  --output-dir outputs/comparison_gpu/case_studies \
+  --max-frames 70
+```
+
+The default cases inspect frame 30 for thin structures, frames 55--56 for
+fast train motion, and frames 65--66 for large camera motion and occlusion.
+The script also writes `case_studies.json` with the exact frames, frozen
+normalization ranges, and interpretation prompts. These are qualitative
+examples, not metric-depth or motion-compensated temporal accuracy results.
+
+### Part 2 video-model status
+
+Video Depth Anything-Small has processed the same 70 available frames on an
+NVIDIA RTX A6000 using FP16, input size 518, and `max_res=640`. Raw `float32`
+relative-depth predictions, a 70-frame three-panel video, validation metadata,
+and a diagnostic transition table were generated. See
+[`docs/member_b_part2_results.md`](docs/member_b_part2_results.md).
+
+![Frame-wise and video-depth comparison](assets/results/video_depth_comparison_frame030.jpg)
+
+### CUDA one-command run
+
+Inside the CUDA-enabled `aiaa3201` environment, install the dependencies from
+`environments/cuda.txt`, place both Small checkpoints in their official
+repositories, then run:
+
+```bash
+bash scripts/run_member_b_cuda.sh
+```
+
+This command verifies CUDA, extracts the common frames, profiles both models,
+saves raw floating-point predictions, and creates the final three-panel video.
+It is strict about 100 frames by default. Until the instructor resolves the
+70-frame upstream clip discrepancy, a development-only run can be made with:
+
+```bash
+ALLOW_SHORT_CLIP=1 bash scripts/run_member_b_cuda.sh
+```
+
+## Completed video milestone
+
+The Member B Part 1 and Part 2 pipeline now:
+
+1. processes all available linked frames with both Small models;
+2. saves raw relative-depth arrays;
+3. uses fixed clip-level normalization and the same color map;
+4. reports hardware, precision, input size, runtime, and peak GPU memory;
+5. provides synchronized visual comparisons and diagnostic transitions.
+
+The adjacent-change values are not accuracy scores and do not compensate for
+camera motion, object motion, or occlusion. Conclusions about flicker and
+remaining artifacts must combine the synchronized video with those warnings.

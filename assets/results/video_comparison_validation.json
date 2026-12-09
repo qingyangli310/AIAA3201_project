@@ -1,0 +1,20 @@
+{
+  "framewise_shape": [
+    70,
+    540,
+    960
+  ],
+  "framewise_dtype": "float32",
+  "framewise_all_finite": true,
+  "video_shape": [
+    70,
+    360,
+    640
+  ],
+  "video_dtype": "float32",
+  "video_all_finite": true,
+  "comparison_frames": 70,
+  "comparison_fps": 24.0,
+  "comparison_width": 2880,
+  "comparison_height": 540
+}

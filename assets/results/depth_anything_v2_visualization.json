@@ -1,0 +1,16 @@
+{
+  "label": "Depth Anything V2-Small",
+  "depth_type": "relative",
+  "unit": "none",
+  "frames": 70,
+  "fps": 24.0,
+  "normalization": "fixed_clip_percentile",
+  "low_percentile": 1.0,
+  "high_percentile": 99.0,
+  "low_value": 0.0,
+  "high_value": 2.695896151065826,
+  "color_map": "OpenCV COLORMAP_INFERNO",
+  "visualization_directory": "outputs/depth_anything_v2/visualizations",
+  "depth_source": "outputs/depth_anything_v2/depths.npy",
+  "frame_source": "data/davis_rollercoaster/frames"
+}

@@ -1,0 +1,33 @@
+{
+  "model": "Video Depth Anything-Small",
+  "encoder": "vits",
+  "checkpoint": "video_depth_anything_vits.pth",
+  "checkpoint_sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609",
+  "source_video_sha256": "7268cbecd9806a1e90a416de50dc02e50b4ae01428d5971837cf679dd0c87cb8",
+  "upstream_repository_commit": "4f5ae23172ba60fd7bc11ef671cca678842c7072",
+  "depth_type": "relative",
+  "unit": "none",
+  "device": "cuda",
+  "gpu_name": "NVIDIA RTX A6000",
+  "precision": "fp16",
+  "python_version": "3.10.12",
+  "pytorch_version": "2.1.2+cu118",
+  "opencv_version": "4.11.0",
+  "xformers_version": null,
+  "input_size": 518,
+  "max_res": 640,
+  "requested_frames": 100,
+  "decoded_frames": 70,
+  "source_fps": 24.0,
+  "output_fps": 24.0,
+  "inference_seconds_excluding_io": 6.453904904425144,
+  "mean_ms_per_frame": 92.19864149178777,
+  "peak_gpu_memory_mb": 8014.21923828125,
+  "prediction_shape": [
+    70,
+    360,
+    640
+  ],
+  "prediction_dtype": "float32",
+  "prediction_file": "/data/liqingyang/AIAA3201/outputs/video_depth_anything_gpu/depths.npz"
+}

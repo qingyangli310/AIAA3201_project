@@ -1,0 +1,23 @@
+experiment:
+  name: depth_anything_v2_small_davis_available_70
+  depth_type: relative
+  unit: none
+model:
+  encoder: vits
+  input_size: 518
+data:
+  frames: data/davis_rollercoaster/frames
+  first_frame: 0
+  requested_frames: 100
+  available_frames: 70
+  max_frames: 70
+  short_clip_policy: use_all_available_without_duplication
+output:
+  directory: outputs/depth_anything_v2
+  dtype: float32
+visualization:
+  normalization: clip_percentile
+  low_percentile: 1.0
+  high_percentile: 99.0
+  color_map: inferno
+
