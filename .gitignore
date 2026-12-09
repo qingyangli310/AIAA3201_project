@@ -25,6 +25,7 @@ checkpoints/*
 external/
 outputs/*
 !outputs/README.md
+logs/
 
 # Large artifacts
 *.pth
@@ -38,4 +39,3 @@ outputs/*
 *.mp4
 *.mov
 *.zip
-

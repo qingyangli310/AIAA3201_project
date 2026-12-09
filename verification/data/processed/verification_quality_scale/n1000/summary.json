@@ -1,0 +1,62 @@
+{
+  "seed": 42,
+  "freeze_id": "project6-6x6-seed42-20261116",
+  "train_count": 1000,
+  "dev_count": 10,
+  "source_hashes": {
+    "generation": "8b2758f62818575c524031dca6754e2300eb1accaf71abbffddf5e0dbd014e9a",
+    "repair": "1ec7d70869fdaa7bd309889114f1951f7d9e2bb928b55a3e28603c7ba47c7bb5",
+    "original_verification": "e1bfd550e41078991ce7f17e973faed8fb74e966e43184fc2d7ca1cc6dc32621",
+    "prior_scale": "9843ec8556940a6e46aea86aa910a9b132c5d219e4b05b6e0cfa0ba35d70d916",
+    "additional_repair": "15a4853e3e67614e9bcdc00ac83567e88824bee38c61a32721899b1a020a588d",
+    "full_train_normalized": "765e66a975faffedc28893f23eb50dd5b7d1c68e4ee5f27ec08dcb3d842cdd4c",
+    "reused_dev": "f205b0faca00db3786b5a2074db9b0e9656d907ceb574eefd718d8b106216377"
+  },
+  "experiment_note": "Exploratory extra training beyond the original 4000-record cap; Dev10 reused unchanged.",
+  "nested_in": "n1200",
+  "selection": "Distinct unused base IDs; 50% valid; hard collision and boundary errors emphasized; goal_not_reached uses same-length substitution; first error steps 0, 1-2, 3+ stratified for hard errors.",
+  "categories": {
+    "shortest": 250,
+    "invalid_action_token": 50,
+    "nonoptimal": 250,
+    "out_of_bounds": 175,
+    "obstacle_collision": 175,
+    "goal_not_reached": 100
+  },
+  "reasons": {
+    "valid": 500,
+    "invalid_action_token": 50,
+    "out_of_bounds": 175,
+    "obstacle_collision": 175,
+    "goal_not_reached": 100
+  },
+  "error_step_bins": {
+    "out_of_bounds": {
+      "step1_2": 58,
+      "step0": 59,
+      "step3plus": 58
+    },
+    "invalid_action_token": {
+      "step0": 17,
+      "step1_2": 17,
+      "step3plus": 16
+    },
+    "obstacle_collision": {
+      "step3plus": 58,
+      "step0": 59,
+      "step1_2": 58
+    }
+  },
+  "train_environments": 483,
+  "overlap_audit": {
+    "old_base_ids": 0,
+    "old_full_grid_plans": 0,
+    "old_model_inputs": 0
+  },
+  "file_sha256": {
+    "verification_train.jsonl": "47dbec4d5e244269dd965e5e91b76816493c6f69bbe4890bb74f717021b2bfeb",
+    "verification_dev.jsonl": "f205b0faca00db3786b5a2074db9b0e9656d907ceb574eefd718d8b106216377",
+    "heldout_environment_ids.json": "4d1c8df36dcf92d85cf9142edd7785532f3c4c7c688efc1fac313db2654447d0"
+  },
+  "cpu_preparation_seconds_total": 1.1080257999710739
+}
